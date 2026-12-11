@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minochio Blog — Sun-Drenched Stories, Ideas & Creative Living</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration with Psychologically Uplifting Pastel Tokens -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            oat: 'var(--bg-primary)',
+            sand: 'var(--bg-secondary)',
+            surface: 'var(--bg-card)',
+            olive: 'var(--accent-olive)',
+            oliveHover: 'var(--accent-olive-hover)',
+            terracotta: 'var(--accent-warm)',
+            skyMist: 'var(--accent-sky)',
+            ink: 'var(--text-primary)',
+            muted: 'var(--text-secondary)',
+            borderWarm: 'var(--border-color)',
+          },
+          boxShadow: {
+            sunlit: '0 14px 38px -8px rgba(94, 158, 132, 0.16)',
+            cardHover: '0 22px 44px -12px rgba(47, 53, 59, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS: Luminous Light Pastel Mode & Cozy Twilight Mode
+       ========================================================================== */
+    :root {
+      --bg-primary: #FFFDF9;        /* Luminous Sunlight Cream */
+      --bg-secondary: #FCEEE3;      /* Soft Peach Blossom Sand */
+      --bg-card: #FFFFFF;           /* Crisp Airy Card Surface */
+      --accent-olive: #5E9E84;      /* Serene Mint Sage (Calm & Focus) */
+      --accent-olive-hover: #4B856D;
+      --accent-warm: #FF9E7D;       /* Sunlit Coral Peach (Warmth & Joy) */
+      --accent-sky: #89B9C8;        /* Tranquil Sky Mist */
+      --text-primary: #2F353B;      /* Soft Slate Charcoal */
+      --text-secondary: #687078;    /* Gentle Mist Gray */
+      --border-color: rgba(94, 158, 132, 0.22);
+      --hero-gradient: linear-gradient(135deg, #FFFDF9 0%, #FFF2E6 48%, #EBF6F2 100%);
+      --sun-glow: radial-gradient(circle at 84% 16%, rgba(255, 206, 158, 0.45), transparent 56%);
+    }
+
+    html.dark {
+      --bg-primary: #1B2026;        /* Deep Calm Twilight */
+      --bg-secondary: #252C34;      /* Soft Slate Night */
+      --bg-card: #222830;           /* Elevated Evening Surface */
+      --accent-olive: #7BC2A6;      /* Luminous Mint Sage */
+      --accent-olive-hover: #90D1B7;
+      --accent-warm: #FFB094;       /* Warm Lantern Peach */
+      --accent-sky: #9AC8D6;        /* Soft Starlight Blue */
+      --text-primary: #F5F3EE;      /* Soft Moonlight Cream */
+      --text-secondary: #AEB6BF;    /* Calm Twilight Mist */
+      --border-color: rgba(123, 194, 166, 0.22);
+      --hero-gradient: linear-gradient(135deg, #212730 0%, #282F38 55%, #1E252B 100%);
+      --sun-glow: radial-gradient(circle at 84% 16%, rgba(255, 176, 148, 0.16), transparent 58%);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .theme-transition {
+      transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Transparent Header Frosted State on Scroll */
+    header.scrolled {
+      background-color: rgba(255, 253, 249, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border-color);
+      box-shadow: 0 6px 24px -10px rgba(47, 53, 59, 0.08);
+    }
+    html.dark header.scrolled {
+      background-color: rgba(27, 32, 38, 0.78);
+    }
+
+    /* Sun-Drenched Hero Banner Styling */
+    .sun-banner {
+      background: var(--hero-gradient);
+      position: relative;
+      overflow: hidden;
+    }
+    .sun-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--sun-glow);
+      pointer-events: none;
+    }
+
+    /* CSS Masonry Columns for Responsive Multi-Height Article Cards */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      width: 100%;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cute Panda Hop & Wave Animations */
+    @keyframes pandaHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-14px) scale(1.06, 0.95); }
+      65% { transform: translateY(-4px) scale(0.98, 1.03); }
+    }
+    @keyframes pawWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-28deg); }
+      50% { transform: rotate(14deg); }
+      75% { transform: rotate(-22deg); }
+    }
+    .panda-hopping {
+      animation: pandaHop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .panda-waving #pandaRightPaw {
+      transform-origin: 76px 66px;
+      animation: pawWave 0.75s ease-in-out;
+    }
+
+    /* Custom Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-secondary);
+      border-radius: 9999px;
+      border: 2px solid var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-olive);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-olive/25 selection:text-ink relative">
+
+  <!-- ========================================================================
+       CALM SNOW & GOLDEN SPARKLE SPRINKLE CANVAS OVERLAY
+       ======================================================================== -->
+  <canvas
+    id="calmSnowCanvas"
+    aria-hidden="true"
+    class="fixed inset-0 pointer-events-none z-30 w-full h-full"
+  ></canvas>
+
+  <!-- ========================================================================
+       1. TRANSPARENT GLASSMORPHIC HEADER
+       ======================================================================== -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-transparent border-b border-transparent transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-olive to-skyMist text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v2m0 14v2M5.64 5.64l1.41 1.41m9.9 9.9 1.41 1.41M3 12h2m14 0h2M5.64 18.36l1.41-1.41m9.9-9.9 1.41-1.41"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-ink block leading-none">
+            Minochio Blog
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-olive font-semibold mt-1 block">
+            minochio blog.com
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Navigation (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-muted">
+        <a href="#about-banner" class="hover:text-olive transition-colors">About</a>
+        <a href="#articles-section" class="hover:text-olive transition-colors">Journal</a>
+        <a href="#popular-sidebar" class="hover:text-olive transition-colors">Popular</a>
+        <a href="#newsletter-box" class="hover:text-olive transition-colors">Letters</a>
+      </nav>
+
+      <!-- Right Controls: Search, Make a Wish, Calm Snow & Theme Toggle -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Search Bar -->
+        <div class="relative hidden md:block">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search essays..."
+            aria-label="Search blog posts"
+            class="w-40 lg:w-52 pl-8 pr-3 py-1.5 text-sm rounded-full bg-surface/80 backdrop-blur-sm border border-borderWarm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-olive/40 theme-transition"
+          />
+          <svg class="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+
+        <!-- Make a Wish Button -->
+        <button
+          id="openWishModalBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-full bg-gradient-to-r from-terracotta/90 to-amber-200/90 hover:brightness-105 text-ink text-xs font-semibold shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <span>✨</span>
+          <span>Make a Wish</span>
+        </button>
+
+        <!-- Calm Snow Sprinkle Toggle -->
+        <button
+          id="snowToggleBtn"
+          type="button"
+          title="Toggle calm snowfall & sparkle sprinkles"
+          aria-label="Toggle calm snowfall"
+          class="p-2.5 rounded-full bg-surface/80 hover:bg-surface border border-borderWarm text-olive transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20m-3.07-6.93L5.07 18.93m0-13.86 13.86 13.86"/>
+          </svg>
+        </button>
+
+        <!-- Smooth Dark / Light Warm-Mode Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle bright pastel or cozy twilight theme"
+          class="p-2.5 rounded-full bg-surface/80 hover:bg-surface border border-borderWarm text-ink transition-all cursor-pointer flex items-center justify-center"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"/>
+            <path stroke-linecap="round" d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 text-ink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Strip -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input
+          id="mobileSearchInput"
+          type="text"
+          placeholder="Search essays, book notes, stories..."
+          class="w-full pl-9 pr-4 py-2 text-sm rounded-full bg-surface/90 backdrop-blur-sm border border-borderWarm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-olive/40"
+        />
+        <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTAINER
+       ======================================================================== -->
+  <main id="top" class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24">
+
+    <!-- ======================================================================
+         2. WELCOMING 'ABOUT THE BLOG' SUN-DRENCHED INTRO BANNER
+         ====================================================================== -->
+    <section id="about-banner" class="sun-banner rounded-3xl border border-borderWarm p-7 sm:p-10 lg:p-12 shadow-sunlit theme-transition mb-10">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Welcome Copy -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-olive/15 text-olive text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-olive animate-pulse"></span>
+            Welcome to Minochio Blog
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.18] text-ink">
+            Sunlit essays on <span class="italic font-normal text-olive">slow living</span>, curious ideas, and joyful craft.
+          </h1>
+
+          <p class="text-muted text-base sm:text-lg leading-relaxed max-w-2xl">
+            Hello and welcome to <strong class="font-medium text-ink">minochio blog.com</strong>—a luminous, tranquil corner of the internet exploring diverse topics without rush. From mindful self-discipline and creative design notes to thoughtful book reflections and rainy-afternoon stories.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#articles-section"
+              class="px-6 py-3 rounded-full bg-olive hover:bg-oliveHover text-white text-sm font-medium shadow-sm transition-all inline-flex items-center gap-2"
+            >
+              Start Reading
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <button
+              id="heroWishBtn"
+              type="button"
+              class="px-6 py-3 rounded-full bg-surface/90 hover:bg-surface border border-borderWarm text-ink text-sm font-medium transition-all cursor-pointer inline-flex items-center gap-2"
+            >
+              <span>Release a Lantern Wish ✨</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Editorial Quote / Host Card -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl bg-surface/85 backdrop-blur-sm border border-borderWarm p-6 shadow-sm theme-transition">
+            <div class="flex items-center gap-3.5 mb-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-sand to-olive/20 flex items-center justify-center font-serif italic text-xl font-bold text-olive border border-borderWarm">
+                M
+              </div>
+              <div>
+                <h2 class="font-serif font-semibold text-base text-ink">Curated by Minochio</h2>
+                <p class="text-xs text-muted">Multi-Topic Personal Journal</p>
+              </div>
+            </div>
+            <p class="font-serif italic text-sm sm:text-base text-ink/90 leading-relaxed mb-4">
+              “A wonderful blog feels like a sun-warmed window seat with gentle snowfall outside—open to many subjects, never noisy.”
+            </p>
+            <div class="flex items-center justify-between text-xs text-muted pt-3 border-t border-borderWarm">
+              <span>5 Curated Topics</span>
+              <span id="totalPostBadge" class="font-semibold text-olive">8 Essays Published</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. INTERACTIVE TOPIC PILLS BAR
+         ====================================================================== -->
+    <section id="articles-section" aria-label="Browse by topic" class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-borderWarm">
+        <div id="topicPillsContainer" class="flex items-center gap-2 overflow-x-auto pb-1 flex-wrap">
+          <!-- Topic Pills dynamically rendered via JS -->
+        </div>
+
+        <div class="text-xs text-muted font-medium shrink-0">
+          Showing <span id="visibleCount" class="text-ink font-semibold">8</span> articles
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. MAIN 2-COLUMN RESPONSIVE GRID: MASONRY ARTICLES + SIDEBAR
+         ====================================================================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- LEFT / MAIN COLUMN (8 cols): Latest Articles Masonry Layout -->
+      <div class="lg:col-span-8">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+            Latest <span class="italic font-normal text-olive">Articles</span>
+          </h2>
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            class="hidden text-xs font-medium text-olive hover:underline cursor-pointer"
+          >
+            Reset filters
+          </button>
+        </div>
+
+        <!-- Masonry Container -->
+        <div id="masonryGrid" class="masonry-grid">
+          <!-- Article Cards dynamically injected here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden rounded-3xl bg-surface border border-borderWarm p-12 text-center my-6">
+          <p class="font-serif text-2xl text-ink mb-2">No sunlit notes matched your search.</p>
+          <p class="text-sm text-muted mb-5">Try exploring another topic pill or clearing your search keyword.</p>
+          <button
+            id="emptyResetBtn"
+            type="button"
+            class="px-5 py-2.5 rounded-full bg-olive text-white text-sm font-medium hover:bg-oliveHover transition-colors cursor-pointer"
+          >
+            View All Articles
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR (4 cols): Popular Reads, Newsletter & Tags -->
+      <aside id="popular-sidebar" class="lg:col-span-4 space-y-8 lg:sticky lg:top-28">
+
+        <!-- Popular Reads Ranked Card -->
+        <div class="rounded-3xl bg-surface/90 backdrop-blur-sm border border-borderWarm p-6 sm:p-7 shadow-sm theme-transition">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-serif text-xl font-semibold text-ink">
+              Popular <span class="italic font-normal text-olive">Reads</span>
+            </h3>
+            <span class="text-[11px] uppercase tracking-wider text-muted font-medium">Most Loved</span>
+          </div>
+
+          <div id="popularReadsList" class="space-y-4">
+            <!-- Ranked items 01-04 rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Cozy Weekly Letters Newsletter Card -->
+        <div id="newsletter-box" class="rounded-3xl bg-gradient-to-br from-sand/85 to-olive/10 border border-borderWarm p-6 sm:p-7 theme-transition">
+          <span class="inline-block text-[11px] uppercase tracking-[0.16em] text-olive font-semibold mb-2">
+            Sunday Dispatch
+          </span>
+          <h3 class="font-serif text-xl font-semibold text-ink mb-2">
+            Letters from Minochio
+          </h3>
+          <p class="text-sm text-muted leading-relaxed mb-4">
+            Once a week, receive three calm links, a book passage, and the newest essay from <span class="text-ink font-medium">minochio blog.com</span>. No noise, ever.
+          </p>
+
+          <form id="newsletterForm" class="space-y-2.5">
+            <input
+              id="newsletterEmail"
+              type="email"
+              required
+              placeholder="you@example.com"
+              class="w-full px-4 py-2.5 rounded-xl bg-surface border border-borderWarm text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-olive/40"
+            />
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-xl bg-olive hover:bg-oliveHover text-white text-sm font-medium shadow-sm transition-all cursor-pointer"
+            >
+              Subscribe to Sunday Letters
+            </button>
+          </form>
+          <p id="newsletterFeedback" class="hidden text-xs text-olive font-medium mt-3"></p>
+        </div>
+
+        <!-- Explore Topics Cloud -->
+        <div class="rounded-3xl bg-surface/90 border border-borderWarm p-6 theme-transition">
+          <h3 class="font-serif text-lg font-semibold text-ink mb-3.5">
+            Minochio Index
+          </h3>
+          <div id="sidebarTagsCloud" class="flex flex-wrap gap-2">
+            <!-- Quick topic tags -->
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       CUTE INTERACTIVE PANDA MASCOT ("MINO") IN BOTTOM-RIGHT
+       ======================================================================== -->
+  <div id="minoPandaContainer" class="fixed bottom-5 right-5 z-40 flex flex-col items-end select-none">
+    <!-- Speech Bubble -->
+    <div
+      id="pandaSpeechBubble"
+      class="mb-2 max-w-[230px] rounded-2xl rounded-br-sm bg-surface/95 backdrop-blur-md border border-borderWarm px-4 py-2.5 shadow-lg text-xs sm:text-sm text-ink transition-all duration-300 opacity-0 translate-y-2 pointer-events-none"
+    >
+      <p id="pandaSpeechText" class="font-medium leading-snug">
+        Hello friend! Tap me anytime for a cozy thought 🎋
+      </p>
+    </div>
+
+    <!-- Tappable Cute Panda Button -->
+    <button
+      id="minoPandaBtn"
+      type="button"
+      aria-label="Tap Mino the cute Panda"
+      title="Tap Mino the Panda!"
+      class="group relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-surface/95 backdrop-blur-md border-2 border-olive/40 shadow-xl hover:scale-105 active:scale-95 transition-transform cursor-pointer flex items-center justify-center focus:outline-none"
+    >
+      <!-- Inline Cute Panda SVG -->
+      <svg id="minoPandaSvg" class="w-12 h-12 sm:w-14 sm:h-14 overflow-visible" viewBox="0 0 100 100">
+        <!-- Ears -->
+        <circle cx="26" cy="26" r="12" fill="#2F353B" />
+        <circle cx="74" cy="26" r="12" fill="#2F353B" />
+        <circle cx="26" cy="26" r="5" fill="#FF9E7D" opacity="0.55" />
+        <circle cx="74" cy="26" r="5" fill="#FF9E7D" opacity="0.55" />
+        <!-- Chubby Body -->
+        <ellipse cx="50" cy="80" rx="24" ry="16" fill="#FFFFFF" stroke="#2F353B" stroke-width="2.5" />
+        <path d="M31 74 Q50 82 69 74" fill="none" stroke="#2F353B" stroke-width="5" stroke-linecap="round" />
+        <!-- Left Paw -->
+        <ellipse cx="27" cy="76" rx="7" ry="10" transform="rotate(20 27 76)" fill="#2F353B" />
+        <!-- Right Waving Paw -->
+        <g id="pandaRightPaw">
+          <ellipse cx="76" cy="64" rx="7" ry="11" transform="rotate(-35 76 64)" fill="#2F353B" />
+          <circle cx="77" cy="60" r="2.5" fill="#FF9E7D" opacity="0.7" />
+        </g>
+        <!-- Head -->
+        <ellipse cx="50" cy="48" rx="30" ry="25" fill="#FFFFFF" stroke="#2F353B" stroke-width="2.5" />
+        <!-- Eye Patches -->
+        <ellipse cx="37" cy="46" rx="8" ry="10" transform="rotate(-18 37 46)" fill="#2F353B" />
+        <ellipse cx="63" cy="46" rx="8" ry="10" transform="rotate(18 63 46)" fill="#2F353B" />
+        <!-- Sparkling Eyes -->
+        <circle cx="38" cy="44" r="3" fill="#FFFFFF" />
+        <circle cx="62" cy="44" r="3" fill="#FFFFFF" />
+        <circle cx="39" cy="43" r="1.1" fill="#5E9E84" />
+        <circle cx="61" cy="43" r="1.1" fill="#5E9E84" />
+        <!-- Rosy Blush Cheeks -->
+        <ellipse cx="30" cy="55" rx="5.5" ry="3" fill="#FF9E7D" opacity="0.75" />
+        <ellipse cx="70" cy="55" rx="5.5" ry="3" fill="#FF9E7D" opacity="0.75" />
+        <!-- Nose & Happy Smile -->
+        <ellipse cx="50" cy="53" rx="4" ry="2.6" fill="#2F353B" />
+        <path d="M44 58 Q50 63 56 58" fill="none" stroke="#2F353B" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+
+      <!-- Tiny Floating Heart Badge -->
+      <span class="absolute -top-1 -left-1 px-1.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold shadow-sm">
+        Hi!
+      </span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       "MAKE A WISH ✨" SKY LANTERN POP-UP MODAL
+       ======================================================================== -->
+  <div
+    id="wishModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wishModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/50 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-lg rounded-3xl bg-surface/95 backdrop-blur-xl border border-borderWarm shadow-2xl overflow-hidden theme-transition">
+      <!-- Close Button -->
+      <button
+        id="closeWishModalBtn"
+        type="button"
+        aria-label="Close Make a Wish modal"
+        class="absolute top-4 right-4 z-20 p-2 rounded-full bg-surface/80 hover:bg-surface text-ink shadow-sm cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Interactive Night/Dawn Lantern Sky Canvas -->
+      <div class="relative h-56 w-full bg-gradient-to-b from-[#1E2B3A] via-[#2C4257] to-[#F7C59F] overflow-hidden">
+        <canvas id="wishLanternCanvas" class="w-full h-full block"></canvas>
+        <div class="absolute bottom-3 left-5 right-5 flex items-center justify-between text-white/90 text-xs">
+          <span class="font-serif italic">Minochio Wishing Sky</span>
+          <span id="wishCounterBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm">
+            128 Wishes Floating
+          </span>
+        </div>
+      </div>
+
+      <!-- Wish Composer Controls -->
+      <div class="p-6 sm:p-7">
+        <h2 id="wishModalTitle" class="font-serif text-2xl font-semibold text-ink mb-1">
+          Make a Gentle <span class="italic font-normal text-olive">Wish</span> ✨
+        </h2>
+        <p class="text-xs sm:text-sm text-muted mb-4">
+          Write a small hope, dream, or peaceful intention and release a glowing lantern into the sky.
+        </p>
+
+        <form id="wishForm" class="space-y-3.5">
+          <input
+            id="wishInput"
+            type="text"
+            maxlength="80"
+            required
+            placeholder="e.g., May this week bring calm focus and warm tea..."
+            class="w-full px-4 py-3 rounded-2xl bg-oat border border-borderWarm text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-olive/40"
+          />
+
+          <div class="flex items-center justify-between gap-3">
+            <!-- Lantern Color Choice -->
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-muted">Glow:</span>
+              <button type="button" data-color="#FFD180" class="wish-color-btn w-6 h-6 rounded-full bg-[#FFD180] ring-2 ring-olive cursor-pointer" title="Golden Honey"></button>
+              <button type="button" data-color="#FF9E7D" class="wish-color-btn w-6 h-6 rounded-full bg-[#FF9E7D] cursor-pointer" title="Peach Blossom"></button>
+              <button type="button" data-color="#9BE3C7" class="wish-color-btn w-6 h-6 rounded-full bg-[#9BE3C7] cursor-pointer" title="Mint Starlight"></button>
+            </div>
+
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-full bg-olive hover:bg-oliveHover text-white text-xs sm:text-sm font-medium shadow-sm transition-all cursor-pointer"
+            >
+              Release Lantern ✨
+            </button>
+          </div>
+        </form>
+
+        <!-- Poetic Fortune Note after Releasing -->
+        <div id="wishBlessingBox" class="hidden mt-4 p-4 rounded-2xl bg-sand/70 border border-borderWarm text-center">
+          <p id="wishBlessingText" class="font-serif italic text-sm text-ink"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DISTRACTION-FREE READER MODAL
+       ======================================================================== -->
+  <div
+    id="readerModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="readerTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-surface border border-borderWarm shadow-2xl p-6 sm:p-10 theme-transition">
+      
+      <!-- Top Bar inside Reader -->
+      <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-borderWarm">
+        <span id="readerCategory" class="px-3 py-1 rounded-full bg-olive/15 text-olive text-xs font-semibold">
+          Topic
+        </span>
+        <div class="flex items-center gap-2">
+          <button
+            id="readerFontToggleBtn"
+            type="button"
+            title="Toggle comfortable large reading text"
+            class="px-3 py-1.5 rounded-full bg-sand/70 hover:bg-sand text-ink text-xs font-serif font-semibold transition-colors cursor-pointer"
+          >
+            Aa
+          </button>
+          <button
+            id="closeReaderBtn"
+            type="button"
+            aria-label="Close article reader"
+            class="p-2 rounded-full bg-sand/70 hover:bg-sand text-ink transition-colors cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Article Header -->
+      <h2 id="readerTitle" class="font-serif text-2xl sm:text-4xl font-semibold text-ink leading-tight mb-3">
+        Article Title
+      </h2>
+      <div class="flex flex-wrap items-center gap-3 text-xs text-muted mb-6">
+        <span id="readerDate">December 2026</span>
+        <span>•</span>
+        <span id="readerReadTime">5 min read</span>
+        <span>•</span>
+        <span>By Minochio</span>
+      </div>
+
+      <!-- Cover Visual -->
+      <div id="readerCover" class="w-full h-56 sm:h-64 rounded-2xl overflow-hidden mb-7 bg-sand"></div>
+
+      <!-- Full Essay Body -->
+      <div id="readerContent" class="space-y-4 text-ink/90 text-base leading-relaxed transition-all"></div>
+
+      <!-- Reader Footer Actions -->
+      <div class="mt-8 pt-6 border-t border-borderWarm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="likeArticleBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sand/80 hover:bg-sand text-ink text-xs sm:text-sm font-medium transition-all cursor-pointer"
+          >
+            <svg id="heartIcon" class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+            <span id="likeCountText">Appreciate (24)</span>
+          </button>
+
+          <button
+            id="bookmarkArticleBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-oat hover:bg-sand/80 border border-borderWarm text-ink text-xs sm:text-sm font-medium transition-all cursor-pointer"
+          >
+            <svg id="bookmarkIcon" class="w-4 h-4 text-olive" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+            <span id="bookmarkText">Save Bookmark</span>
+          </button>
+        </div>
+
+        <span class="text-xs text-muted italic font-serif">minochio blog.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. MINIMALIST WARM FOOTER (With Discreet Publisher Lock)
+       ======================================================================== -->
+  <footer class="relative z-10 border-t border-borderWarm bg-surface/65 backdrop-blur-sm theme-transition">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif font-semibold text-ink text-base">Minochio Blog</span>
+        <span>•</span>
+        <span class="text-xs tracking-wide">minochio blog.com</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4">
+        <p class="text-xs text-center sm:text-right">
+          Crafted with luminous sunlight tones, calm snowfall & curious thoughts. © 2026 Minochio Blog.
+        </p>
+
+        <!-- Discreet Publisher Lock Button -->
+        <button
+          id="openPublisherLoginBtn"
+          type="button"
+          title="Publisher Access (Ctrl+Shift+P)"
+          aria-label="Publisher Access"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] text-muted/75 hover:text-olive hover:bg-oat border border-transparent hover:border-borderWarm transition-all cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          <span>Publisher</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PUBLISHER STUDIO FLOATING TOOLBAR (Hidden until Unlocked)
+       ======================================================================== -->
+  <div
+    id="publisherStudioBar"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-40 hidden w-[95%] max-w-4xl rounded-2xl bg-surface/95 backdrop-blur-xl border-2 border-olive/50 shadow-2xl px-4 py-3 sm:px-6 theme-transition"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-olive animate-pulse"></span>
+        <div>
+          <span class="font-serif font-semibold text-sm sm:text-base text-ink block leading-none">
+            Publisher Studio
+          </span>
+          <span class="text-[11px] text-muted">Edit, write, or export your live site</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="studioNewPostBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-full bg-olive hover:bg-oliveHover text-white text-xs font-semibold shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <span>+ Write New Post</span>
+        </button>
+
+        <button
+          id="studioChangePassBtn"
+          type="button"
+          class="px-3 py-2 rounded-full bg-oat hover:bg-sand border border-borderWarm text-ink text-xs font-medium transition-colors cursor-pointer"
+        >
+          Password
+        </button>
+
+        <button
+          id="studioExportHtmlBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-full bg-gradient-to-r from-terracotta to-amber-300/90 hover:brightness-105 text-ink text-xs font-semibold shadow-sm transition-all cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span>Download Updated Website (index.html)</span>
+        </button>
+
+        <button
+          id="studioLockBtn"
+          type="button"
+          class="px-3 py-2 rounded-full bg-sand/80 hover:bg-sand text-muted hover:text-ink text-xs font-medium transition-colors cursor-pointer"
+        >
+          Lock Studio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PUBLISHER LOGIN MODAL
+       ======================================================================== -->
+  <div
+    id="publisherLoginModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="publisherLoginTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/55 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-md rounded-3xl bg-surface/95 backdrop-blur-xl border border-borderWarm shadow-2xl p-6 sm:p-8 theme-transition">
+      <button
+        id="closePublisherLoginBtn"
+        type="button"
+        aria-label="Close Publisher Login"
+        class="absolute top-4 right-4 p-2 rounded-full bg-sand/70 hover:bg-sand text-ink transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="w-11 h-11 rounded-2xl bg-olive/15 text-olive flex items-center justify-center mb-4">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 11V7a5 5 0 0110 0v4"/>
+        </svg>
+      </div>
+
+      <h2 id="publisherLoginTitle" class="font-serif text-2xl font-semibold text-ink mb-1">
+        Publisher <span class="italic font-normal text-olive">Access</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-muted mb-5">
+        Enter your private studio password to write, edit, or export posts for <strong class="text-ink">minochio blog.com</strong>.
+      </p>
+
+      <form id="publisherLoginForm" class="space-y-4">
+        <div>
+          <label for="publisherPasswordInput" class="block text-xs font-medium text-muted mb-1.5">Studio Password</label>
+          <input
+            id="publisherPasswordInput"
+            type="password"
+            required
+            placeholder="Enter studio password..."
+            class="w-full px-4 py-3 rounded-2xl bg-oat border border-borderWarm text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-olive/40"
+          />
+          <p id="publisherLoginError" class="hidden text-xs text-rose-500 font-medium mt-1.5">
+            Incorrect password. Please try again.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 rounded-full bg-olive hover:bg-oliveHover text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+        >
+          Unlock Publisher Studio
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-borderWarm flex items-center justify-between text-xs text-muted">
+        <span>Starter password: <code class="px-1.5 py-0.5 rounded bg-oat text-ink font-mono">minochio2026</code></span>
+        <button
+          id="fillDefaultPassBtn"
+          type="button"
+          class="text-olive font-medium hover:underline cursor-pointer"
+        >
+          Auto-fill
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CHANGE PUBLISHER PASSWORD MODAL
+       ======================================================================== -->
+  <div
+    id="changePasswordModal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/55 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-md rounded-3xl bg-surface border border-borderWarm shadow-2xl p-6 sm:p-8 theme-transition">
+      <button
+        id="closeChangePassBtn"
+        type="button"
+        aria-label="Close Password Settings"
+        class="absolute top-4 right-4 p-2 rounded-full bg-sand/70 hover:bg-sand text-ink transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <h2 class="font-serif text-2xl font-semibold text-ink mb-1">
+        Update Studio <span class="italic font-normal text-olive">Password</span>
+      </h2>
+      <p class="text-xs text-muted mb-5">
+        Set a custom password. Remember to click <strong>Download Updated Website (index.html)</strong> afterward so your new password is saved into your file.
+      </p>
+
+      <form id="changePasswordForm" class="space-y-4">
+        <div>
+          <label for="newStudioPasswordInput" class="block text-xs font-medium text-muted mb-1.5">New Studio Password</label>
+          <input
+            id="newStudioPasswordInput"
+            type="text"
+            minlength="4"
+            required
+            placeholder="e.g., mySecretMinochioKey"
+            class="w-full px-4 py-3 rounded-2xl bg-oat border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-olive/40"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-3 rounded-full bg-olive hover:bg-oliveHover text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+        >
+          Save New Password
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PUBLISHER POST EDITOR MODAL (Create & Edit Posts)
+       ======================================================================== -->
+  <div
+    id="postEditorModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="postEditorTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/55 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl bg-surface border border-borderWarm shadow-2xl p-6 sm:p-8 theme-transition">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-borderWarm">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-olive font-semibold">Publisher Studio</span>
+          <h2 id="postEditorTitle" class="font-serif text-2xl font-semibold text-ink">
+            Write a New <span class="italic font-normal text-olive">Essay</span>
+          </h2>
+        </div>
+        <button
+          id="closePostEditorBtn"
+          type="button"
+          aria-label="Close Post Editor"
+          class="p-2 rounded-full bg-sand/70 hover:bg-sand text-ink transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="postEditorForm" class="space-y-4">
+        <input type="hidden" id="editPostId" value="" />
+
+        <div>
+          <label for="postTitleInput" class="block text-xs font-semibold text-ink mb-1">Article Title *</label>
+          <input
+            id="postTitleInput"
+            type="text"
+            required
+            placeholder="e.g., Afternoon Tea & Lessons from Quiet Gardens"
+            class="w-full px-4 py-2.5 rounded-xl bg-oat border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-olive/40"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="postCategoryInput" class="block text-xs font-semibold text-ink mb-1">Category *</label>
+            <select
+              id="postCategoryInput"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-oat border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-olive/40"
+            >
+              <option value="Self-Discipline">Self-Discipline</option>
+              <option value="Creative Design">Creative Design</option>
+              <option value="Science & Curiosity">Science & Curiosity</option>
+              <option value="Lifestyle & Reflections">Lifestyle & Reflections</option>
+              <option value="Book Notes">Book Notes</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="postReadTimeInput" class="block text-xs font-semibold text-ink mb-1">Read Time *</label>
+            <input
+              id="postReadTimeInput"
+              type="text"
+              required
+              value="5 min read"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-oat border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-olive/40"
+            />
+          </div>
+
+          <div>
+            <label for="postThemeInput" class="block text-xs font-semibold text-ink mb-1">Pastel Card Backdrop</label>
+            <select
+              id="postThemeInput"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-oat border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-olive/40"
+            >
+              <option value="peach">Sunlit Peach Glow</option>
+              <option value="mint">Serene Mint Sage</option>
+              <option value="sky">Tranquil Sky Mist</option>
+              <option value="honey">Warm Morning Honey</option>
+              <option value="rose">Blossom Rose Cream</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="postImageUrlInput" class="block text-xs font-semibold text-ink mb-1">Cover Photo URL (Optional)</label>
+            <input
+              id="postImageUrlInput"
+              type="url"
+              placeholder="https://images.unsplash.com/..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-oat border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-olive/40"
+            />
+          </div>
+          <div>
+            <label for="postTagsInput" class="block text-xs font-semibold text-ink mb-1">Tags (comma-separated)</label>
+            <input
+              id="postTagsInput"
+              type="text"
+              placeholder="mindfulness, morning, creativity"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-oat border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-olive/40"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="postExcerptInput" class="block text-xs font-semibold text-ink mb-1">Short Excerpt (Card Summary) *</label>
+          <textarea
+            id="postExcerptInput"
+            rows="2"
+            required
+            placeholder="A warm two-sentence preview that invites readers into your post..."
+            class="w-full px-4 py-2.5 rounded-xl bg-oat border border-borderWarm text-sm text-ink focus:outline-none focus:ring-2 focus:ring-olive/40"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="postBodyInput" class="block text-xs font-semibold text-ink mb-1">
+            Full Story / Essay * <span class="font-normal text-muted">(Separate paragraphs with a blank line)</span>
+          </label>
+          <textarea
+            id="postBodyInput"
+            rows="6"
+            required
+            placeholder="Write your full story here...&#10;&#10;Press Enter twice to start a new paragraph."
+            class="w-full px-4 py-3 rounded-xl bg-oat border border-borderWarm text-sm text-ink leading-relaxed focus:outline-none focus:ring-2 focus:ring-olive/40"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-ink cursor-pointer">
+            <input
+              id="postFeaturedInput"
+              type="checkbox"
+              class="w-4 h-4 rounded accent-olive cursor-pointer"
+            />
+            <span>Feature in <strong>Popular Reads</strong> sidebar</span>
+          </label>
+
+          <div class="flex items-center gap-2.5">
+            <button
+              type="button"
+              id="cancelPostEditorBtn"
+              class="px-4 py-2.5 rounded-full bg-oat hover:bg-sand border border-borderWarm text-xs font-medium text-ink cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-6 py-2.5 rounded-full bg-olive hover:bg-oliveHover text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
+            >
+              Publish to Blog
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SUBTLE NOTIFICATION TOAST
+       ======================================================================== -->
+  <div
+    id="studioToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-ink text-oat text-xs sm:text-sm font-medium shadow-xl"
+  >
+    <span class="w-2 h-2 rounded-full bg-olive"></span>
+    <span id="studioToastText">Action completed!</span>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC (Clean, Validated Vanilla JS)
+       ======================================================================== -->
+  <script>
+    // PUBLISHER_CONFIG_START
+    let PUBLISHER_PASSWORD = "minochio2026";
+    // PUBLISHER_CONFIG_END
+
+    // ARTICLES_DATA_START
+    let articles = [
+      {
+        id: 1,
+        title: "The Quiet Architecture of a Slow Morning Ritual",
+        category: "Self-Discipline",
+        readTime: "5 min read",
+        date: "Dec 09, 2026",
+        likes: 48,
+        featured: true,
+        tags: ["morning", "mindfulness", "habits"],
+        aspectClass: "h-60",
+        imageUrl: "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=80",
+        fallbackGradient: "linear-gradient(135deg, #FFF1E0 0%, #FFD6BA 100%)",
+        excerpt: "Why guarding the first forty-five minutes of sunlight before opening any screen transforms how deeply we think, create, and notice the day.",
+        content: [
+          "Before notifications arrive and the world asks for opinions, morning light has a distinct softness. In those early minutes, our attention is still whole—unfragmented by headlines or urgent messages.",
+          "Building a slow morning ritual does not require waking at dawn or following a rigid checklist. It simply asks for an intentional threshold: brewing tea or oat coffee in silence, opening a window for fresh air, and jotting three unhurried sentences in a notebook.",
+          "When we begin the day from stillness rather than reaction, every task that follows inherits a calmer rhythm."
+        ]
+      },
+      {
+        id: 2,
+        title: "Designing Warm Digital Spaces That Feel Like Paper",
+        category: "Creative Design",
+        readTime: "6 min read",
+        date: "Dec 05, 2026",
+        likes: 62,
+        featured: true,
+        tags: ["design", "typography", "aesthetics"],
+        aspectClass: "h-48",
+        imageUrl: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80",
+        fallbackGradient: "linear-gradient(135deg, #E2F1EB 0%, #BFE0D2 100%)",
+        excerpt: "Moving away from sterile stark-white interfaces toward luminous cream palettes, tactile serif typography, and humane reading rooms.",
+        content: [
+          "For years, digital design equated modernity with cold minimalism—stark white backgrounds, sharp edges, and high-contrast glare. Yet our eyes and minds crave the gentle warmth of sun-aged paper and natural linen.",
+          "When we pair luminous sunlight tones with serene mint sage accents and classical serif headings, reading on a screen stops feeling like work and begins to feel like sitting beside a sunlit library table.",
+          "Good design isn't loud. It steps back so the words and ideas can breathe."
+        ]
+      },
+      {
+        id: 3,
+        title: "Calm Technology: Tools That Respect Your Attention",
+        category: "Science & Curiosity",
+        readTime: "4 min read",
+        date: "Nov 28, 2026",
+        likes: 39,
+        featured: true,
+        tags: ["calm-tech", "focus", "indie-web"],
+        aspectClass: "h-64",
+        imageUrl: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80",
+        fallbackGradient: "linear-gradient(135deg, #E3F1F6 0%, #C2DFEA 100%)",
+        excerpt: "Exploring the resurgence of personal blogs, RSS readers, and lightweight software built for longevity instead of endless scrolling.",
+        content: [
+          "A quiet renaissance is underway on the personal web. More writers, makers, and thinkers are returning to independent domains—spaces they own, shape, and tend like a garden.",
+          "Unlike algorithmic feeds designed to maximize time-on-site, a personal blog has a clear boundary. You read an essay, pause to reflect, and close the tab feeling enriched rather than depleted.",
+          "Technology shines brightest when it acts as a quiet bicycle for the mind rather than a slot machine."
+        ]
+      },
+      {
+        id: 4,
+        title: "Notes on 'The Poetics of Space' & Everyday Corners",
+        category: "Book Notes",
+        readTime: "7 min read",
+        date: "Nov 21, 2026",
+        likes: 54,
+        featured: true,
+        tags: ["books", "architecture", "home"],
+        aspectClass: "h-52",
+        imageUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80",
+        fallbackGradient: "linear-gradient(135deg, #FFF3E2 0%, #F7D8BA 100%)",
+        excerpt: "What Gaston Bachelard teaches us about memory, daydreaming, and why a well-loved reading chair holds entire worlds.",
+        content: [
+          "In 'The Poetics of Space', French philosopher Gaston Bachelard invites us to look closely at the intimate geometry of our homes—windowsills, bookshelves, sunlit corners, and wooden desks.",
+          "He suggests that a peaceful room does not merely shelter the body; it shelters the imagination. Every corner where we pause to read becomes an archive of quiet wonder.",
+          "Perhaps that is why rearranging a single lamp or placing a ceramic mug on a wooden desk can instantly shift our creative mood."
+        ]
+      },
+      {
+        id: 5,
+        title: "Rainy Afternoon Bakery Walks & Small-Town Postcards",
+        category: "Lifestyle & Reflections",
+        readTime: "4 min read",
+        date: "Nov 14, 2026",
+        likes: 31,
+        featured: false,
+        tags: ["slow-living", "postcards", "autumn"],
+        aspectClass: "h-56",
+        imageUrl: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80",
+        fallbackGradient: "linear-gradient(135deg, #FDECE4 0%, #F7CBB8 100%)",
+        excerpt: "Cardamom buns, fogged glass windows, and the simple joy of writing handwritten postcards to old friends.",
+        content: [
+          "There is a particular magic to stepping inside a neighborhood bakery just as autumn rain begins tapping against the awning. The air smells of toasted sesame, cinnamon, and warm sourdough.",
+          "While waiting for the rain to soften, I pulled out two blank cream postcards and wrote short notes to friends living miles away—no grand news, just a snapshot of the afternoon.",
+          "Small, unhurried gestures are often the threads that keep our lives feeling deeply connected."
+        ]
+      },
+      {
+        id: 6,
+        title: "How to Keep a Commonplace Book for Curious Minds",
+        category: "Self-Discipline",
+        readTime: "5 min read",
+        date: "Nov 06, 2026",
+        likes: 44,
+        featured: false,
+        tags: ["notebooks", "learning", "ideas"],
+        aspectClass: "h-48",
+        imageUrl: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80",
+        fallbackGradient: "linear-gradient(135deg, #E2F1EB 0%, #C5E2D6 100%)",
+        excerpt: "A centuries-old practice for collecting favorite quotes, sparks of insight, and cross-disciplinary connections in one place.",
+        content: [
+          "Long before digital bookmarks existed, thinkers kept commonplace books—personal notebooks where passages from books, overheard proverbs, and sudden observations lived side by side.",
+          "Unlike a diary focused on daily events, a commonplace book is a treasure chest of ideas. Over months, unexpected patterns emerge between a novel you read in spring and a design problem you solve in winter.",
+          "All you need is a simple notebook and the habit of writing down whatever makes you pause."
+        ]
+      },
+      {
+        id: 7,
+        title: "Why Sunlight Shapes Our Circadian Creativity",
+        category: "Science & Curiosity",
+        readTime: "6 min read",
+        date: "Oct 29, 2026",
+        likes: 57,
+        featured: false,
+        tags: ["sunlight", "biology", "creativity"],
+        aspectClass: "h-52",
+        imageUrl: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80",
+        fallbackGradient: "linear-gradient(135deg, #FFF5DB 0%, #FCE1A6 100%)",
+        excerpt: "Understanding how natural daylight rhythms govern deep focus in the morning and associative imagination at dusk.",
+        content: [
+          "Our biology evolved under the shifting arc of the sun—cool blue morning light signaling alertness, and warm golden dusk signaling reflection and synthesis.",
+          "By aligning analytical writing with bright morning hours and saving open-ended brainstorming for late afternoon, we work alongside our natural energy curve rather than forcing willpower.",
+          "Even stepping outside for ten minutes between tasks resets visual fatigue and restores mental clarity."
+        ]
+      },
+      {
+        id: 8,
+        title: "The Tactile Charm of Handwritten Marginalia",
+        category: "Book Notes",
+        readTime: "4 min read",
+        date: "Oct 18, 2026",
+        likes: 41,
+        featured: false,
+        tags: ["reading", "marginalia", "books"],
+        aspectClass: "h-60",
+        imageUrl: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80",
+        fallbackGradient: "linear-gradient(135deg, #E6F2F5 0%, #C6E1E8 100%)",
+        excerpt: "Turning solitary reading into a lifelong dialogue with the books that shaped how you see the world.",
+        content: [
+          "Opening a well-worn paperback years after first reading it and discovering pencil notes in the margin feels like meeting a younger version of yourself.",
+          "Underlining a resonant sentence or scribbling a quick question beside a paragraph slows down passive skimming and turns reading into an active conversation.",
+          "Books aren't fragile museum pieces; they are meant to carry the traces of a curious life."
+        ]
+      }
+    ];
+    // ARTICLES_DATA_END
+
+    const topics = [
+      "All Topics",
+      "Self-Discipline",
+      "Creative Design",
+      "Science & Curiosity",
+      "Lifestyle & Reflections",
+      "Book Notes"
+    ];
+
+    // Visitor & Publisher Session State
+    let selectedTopic = "All Topics";
+    let searchQuery = "";
+    let activeArticleId = null;
+    let likedArticles = new Set();
+    let bookmarkedArticles = new Set();
+    let isLargeReaderFont = false;
+    let isPublisherUnlocked = false;
+    let pendingDeleteId = null;
+
+    // Core DOM Elements
+    const mainHeader = document.getElementById("mainHeader");
+    const masonryGrid = document.getElementById("masonryGrid");
+    const topicPillsContainer = document.getElementById("topicPillsContainer");
+    const sidebarTagsCloud = document.getElementById("sidebarTagsCloud");
+    const popularReadsList = document.getElementById("popularReadsList");
+    const visibleCountEl = document.getElementById("visibleCount");
+    const totalPostBadge = document.getElementById("totalPostBadge");
+    const emptyState = document.getElementById("emptyState");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+    // 1. Transparent Header Frosted Scroll Listener
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 24) {
+        mainHeader.classList.add("scrolled");
+      } else {
+        mainHeader.classList.remove("scrolled");
+      }
+    }, { passive: true });
+
+    // 2. Render Topic Filter Pills & Sidebar Index Tags
+    function renderTopicPills() {
+      topicPillsContainer.innerHTML = topics
+        .map((topic) => {
+          const isActive = selectedTopic === topic;
+          return `
+            <button
+              type="button"
+              data-topic="${topic}"
+              class="topic-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer border ${
+                isActive
+                  ? "bg-olive text-white border-olive shadow-sm"
+                  : "bg-surface/90 text-muted border-borderWarm hover:border-olive/50 hover:text-ink"
+              }"
+            >
+              ${topic}
+            </button>
+          `;
+        })
+        .join("");
+
+      sidebarTagsCloud.innerHTML = topics
+        .filter((t) => t !== "All Topics")
+        .map(
+          (topic) => `
+          <button
+            type="button"
+            data-topic="${topic}"
+            class="sidebar-tag px-3 py-1.5 rounded-full text-xs bg-oat hover:bg-olive hover:text-white text-muted border border-borderWarm transition-colors cursor-pointer"
+          >
+            # ${topic}
+          </button>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".topic-pill, .sidebar-tag").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedTopic = btn.getAttribute("data-topic");
+          renderTopicPills();
+          renderArticles();
+        });
+      });
+    }
+
+    // 3. Filter & Render Masonry Article Cards
+    function renderArticles() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = articles.filter((art) => {
+        const matchesTopic =
+          selectedTopic === "All Topics" || art.category === selectedTopic;
+        const matchesSearch =
+          !q ||
+          art.title.toLowerCase().includes(q) ||
+          art.excerpt.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q) ||
+          (art.tags && art.tags.some((t) => t.toLowerCase().includes(q)));
+        return matchesTopic && matchesSearch;
+      });
+
+      visibleCountEl.textContent = filtered.length;
+      totalPostBadge.textContent = `${articles.length} Essays Published`;
+
+      if (selectedTopic !== "All Topics" || q.length > 0) {
+        resetFiltersBtn.classList.remove("hidden");
+      } else {
+        resetFiltersBtn.classList.add("hidden");
+      }
+
+      if (filtered.length === 0) {
+        masonryGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      masonryGrid.innerHTML = filtered
+        .map(
+          (art) => `
+          <article
+            data-id="${art.id}"
+            class="masonry-item group rounded-3xl bg-surface/95 border border-borderWarm overflow-hidden shadow-sm hover:shadow-cardHover hover:-translate-y-1 theme-transition cursor-pointer relative"
+          >
+            <!-- Cover Visual -->
+            <div class="relative ${art.aspectClass || "h-52"} w-full overflow-hidden bg-sand" style="background: ${art.fallbackGradient}">
+              ${
+                art.imageUrl
+                  ? `<img
+                      src="${art.imageUrl}"
+                      alt="${art.title}"
+                      loading="lazy"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />`
+                  : `<div class="w-full h-full flex items-center justify-center opacity-45">
+                      <svg class="w-14 h-14 text-olive" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M5.64 5.64l1.41 1.41m9.9 9.9 1.41 1.41M3 12h2m14 0h2M5.64 18.36l1.41-1.41m9.9-9.9 1.41-1.41"/>
+                        <circle cx="12" cy="12" r="4"/>
+                      </svg>
+                    </div>`
+              }
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-surface/90 backdrop-blur-sm text-olive text-[11px] font-semibold tracking-wide shadow-sm">
+                ${art.category}
+              </span>
+
+              ${
+                isPublisherUnlocked
+                  ? `<div class="publisher-card-controls absolute top-3 right-3 flex items-center gap-1.5 z-10">
+                      <button
+                        type="button"
+                        data-edit-id="${art.id}"
+                        class="edit-post-btn px-2.5 py-1 rounded-full bg-surface/95 hover:bg-olive hover:text-white text-ink text-[11px] font-semibold shadow-sm border border-borderWarm transition-colors cursor-pointer"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        data-delete-id="${art.id}"
+                        class="delete-post-btn px-2.5 py-1 rounded-full bg-surface/95 hover:bg-rose-500 hover:text-white text-rose-600 text-[11px] font-semibold shadow-sm border border-borderWarm transition-colors cursor-pointer"
+                      >
+                        ${pendingDeleteId === art.id ? "Confirm?" : "Delete"}
+                      </button>
+                    </div>`
+                  : ""
+              }
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6">
+              <div class="flex items-center gap-2 text-xs text-muted mb-2.5">
+                <span>${art.date}</span>
+                <span>•</span>
+                <span>${art.readTime}</span>
+              </div>
+
+              <h3 class="font-serif text-xl sm:text-[1.35rem] font-semibold text-ink leading-snug mb-2.5 group-hover:text-olive transition-colors">
+                ${art.title}
+              </h3>
+
+              <p class="text-sm text-muted leading-relaxed mb-5">
+                ${art.excerpt}
+              </p>
+
+              <div class="flex items-center justify-between pt-3.5 border-t border-borderWarm">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-olive group-hover:translate-x-1 transition-transform">
+                  Read Article
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+                  </svg>
+                </span>
+
+                <span class="inline-flex items-center gap-1 text-xs text-muted">
+                  <svg class="w-3.5 h-3.5 text-terracotta" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                  ${art.likes}
+                </span>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".masonry-item").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".publisher-card-controls")) return;
+          const id = Number(card.getAttribute("data-id"));
+          openReaderModal(id);
+        });
+      });
+
+      if (isPublisherUnlocked) {
+        document.querySelectorAll(".edit-post-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = Number(btn.getAttribute("data-edit-id"));
+            openPostEditorForEdit(id);
+          });
+        });
+
+        document.querySelectorAll(".delete-post-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = Number(btn.getAttribute("data-delete-id"));
+            if (pendingDeleteId === id) {
+              articles = articles.filter((a) => a.id !== id);
+              pendingDeleteId = null;
+              renderArticles();
+              renderPopularReads();
+              showStudioToast("Post deleted. Download updated HTML to save changes.");
+            } else {
+              pendingDeleteId = id;
+              renderArticles();
+              setTimeout(() => {
+                if (pendingDeleteId === id) {
+                  pendingDeleteId = null;
+                  renderArticles();
+                }
+              }, 3500);
+            }
+          });
+        });
+      }
+    }
+
+    // 4. Render Sidebar Popular Reads (01 - 04)
+    function renderPopularReads() {
+      const featuredPool = articles.filter((a) => a.featured);
+      const popular = (
+        featuredPool.length >= 4
+          ? featuredPool
+          : [...featuredPool, ...articles.filter((a) => !a.featured)]
+      ).slice(0, 4);
+
+      popularReadsList.innerHTML = popular
+        .map(
+          (item, index) => `
+          <button
+            type="button"
+            data-id="${item.id}"
+            class="popular-item w-full text-left flex items-start gap-3.5 group p-2 -mx-2 rounded-2xl hover:bg-oat/90 transition-colors cursor-pointer"
+          >
+            <span class="font-serif italic text-2xl font-bold text-olive/70 group-hover:text-olive transition-colors leading-none pt-0.5">
+              0${index + 1}
+            </span>
+            <div class="flex-1 min-w-0">
+              <span class="block text-[11px] uppercase tracking-wider text-muted mb-0.5">
+                ${item.category} • ${item.readTime}
+              </span>
+              <h4 class="font-serif font-semibold text-sm text-ink group-hover:text-olive transition-colors leading-snug line-clamp-2">
+                ${item.title}
+              </h4>
+            </div>
+          </button>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".popular-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-id"));
+          openReaderModal(id);
+        });
+      });
+    }
+
+    // 5. Distraction-Free Reader Modal Logic
+    const readerModal = document.getElementById("readerModal");
+    const closeReaderBtn = document.getElementById("closeReaderBtn");
+    const likeArticleBtn = document.getElementById("likeArticleBtn");
+    const bookmarkArticleBtn = document.getElementById("bookmarkArticleBtn");
+    const readerFontToggleBtn = document.getElementById("readerFontToggleBtn");
+    const readerContentEl = document.getElementById("readerContent");
+
+    function openReaderModal(id) {
+      const art = articles.find((a) => a.id === id);
+      if (!art) return;
+
+      activeArticleId = id;
+      document.getElementById("readerCategory").textContent = art.category;
+      document.getElementById("readerTitle").textContent = art.title;
+      document.getElementById("readerDate").textContent = art.date;
+      document.getElementById("readerReadTime").textContent = art.readTime;
+
+      const coverEl = document.getElementById("readerCover");
+      coverEl.style.background = art.fallbackGradient;
+      coverEl.innerHTML = art.imageUrl
+        ? `<img src="${art.imageUrl}" alt="${art.title}" onerror="this.style.display='none'" class="w-full h-full object-cover" />`
+        : `<div class="w-full h-full flex items-center justify-center opacity-45">
+            <svg class="w-16 h-16 text-olive" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M5.64 5.64l1.41 1.41m9.9 9.9 1.41 1.41M3 12h2m14 0h2M5.64 18.36l1.41-1.41m9.9-9.9 1.41-1.41"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </div>`;
+
+      readerContentEl.innerHTML = art.content
+        .map((para) => `<p>${para}</p>`)
+        .join("");
+
+      updateLikeButtonUI(art);
+      updateBookmarkButtonUI(art);
+
+      readerModal.classList.remove("hidden");
+      readerModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeReaderModal() {
+      readerModal.classList.add("hidden");
+      readerModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function updateLikeButtonUI(art) {
+      const isLiked = likedArticles.has(art.id);
+      const heartIcon = document.getElementById("heartIcon");
+      const likeCountText = document.getElementById("likeCountText");
+
+      heartIcon.setAttribute("fill", isLiked ? "currentColor" : "none");
+      likeCountText.textContent = isLiked
+        ? `Appreciated (${art.likes})`
+        : `Appreciate (${art.likes})`;
+    }
+
+    function updateBookmarkButtonUI(art) {
+      const isSaved = bookmarkedArticles.has(art.id);
+      const bookmarkIcon = document.getElementById("bookmarkIcon");
+      const bookmarkText = document.getElementById("bookmarkText");
+
+      bookmarkIcon.setAttribute("fill", isSaved ? "currentColor" : "none");
+      bookmarkText.textContent = isSaved ? "Bookmarked" : "Save Bookmark";
+    }
+
+    readerFontToggleBtn.addEventListener("click", () => {
+      isLargeReaderFont = !isLargeReaderFont;
+      readerContentEl.classList.toggle("text-base", !isLargeReaderFont);
+      readerContentEl.classList.toggle("text-lg", isLargeReaderFont);
+      readerContentEl.classList.toggle("leading-loose", isLargeReaderFont);
+      readerFontToggleBtn.classList.toggle("bg-olive", isLargeReaderFont);
+      readerFontToggleBtn.classList.toggle("text-white", isLargeReaderFont);
+    });
+
+    likeArticleBtn.addEventListener("click", () => {
+      if (activeArticleId === null) return;
+      const art = articles.find((a) => a.id === activeArticleId);
+      if (!art) return;
+
+      if (likedArticles.has(art.id)) {
+        likedArticles.delete(art.id);
+        art.likes -= 1;
+      } else {
+        likedArticles.add(art.id);
+        art.likes += 1;
+      }
+
+      updateLikeButtonUI(art);
+      renderArticles();
+    });
+
+    bookmarkArticleBtn.addEventListener("click", () => {
+      if (activeArticleId === null) return;
+      const art = articles.find((a) => a.id === activeArticleId);
+      if (!art) return;
+
+      if (bookmarkedArticles.has(art.id)) {
+        bookmarkedArticles.delete(art.id);
+      } else {
+        bookmarkedArticles.add(art.id);
+      }
+
+      updateBookmarkButtonUI(art);
+    });
+
+    closeReaderBtn.addEventListener("click", closeReaderModal);
+    readerModal.addEventListener("click", (e) => {
+      if (e.target === readerModal) closeReaderModal();
+    });
+
+    // 6. Live Search & Filter Reset
+    const searchInput = document.getElementById("searchInput");
+    const mobileSearchInput = document.getElementById("mobileSearchInput");
+
+    function handleSearch(val) {
+      searchQuery = val;
+      searchInput.value = val;
+      mobileSearchInput.value = val;
+      renderArticles();
+    }
+
+    searchInput.addEventListener("input", (e) => handleSearch(e.target.value));
+    mobileSearchInput.addEventListener("input", (e) => handleSearch(e.target.value));
+
+    function resetAllFilters() {
+      selectedTopic = "All Topics";
+      handleSearch("");
+      renderTopicPills();
+    }
+
+    resetFiltersBtn.addEventListener("click", resetAllFilters);
+    document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+
+    // 7. Newsletter Subscription Feedback
+    const newsletterForm = document.getElementById("newsletterForm");
+    const newsletterFeedback = document.getElementById("newsletterFeedback");
+
+    newsletterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("newsletterEmail").value.trim();
+      if (!email) return;
+      newsletterFeedback.textContent = `Welcome aboard! Sunday letters will be sent to ${email}.`;
+      newsletterFeedback.classList.remove("hidden");
+      newsletterForm.reset();
+    });
+
+    // 8. Smooth Bright Pastel / Cozy Twilight Mode Toggle
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const sunIcon = document.getElementById("sunIcon");
+    const moonIcon = document.getElementById("moonIcon");
+    const htmlEl = document.documentElement;
+
+    function syncThemeIcons() {
+      const isDark = htmlEl.classList.contains("dark");
+      if (isDark) {
+        sunIcon.classList.remove("hidden");
+        moonIcon.classList.add("hidden");
+      } else {
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+      }
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      htmlEl.classList.toggle("dark");
+      syncThemeIcons();
+    });
+
+    // 9. Calm Snow & Golden Sparkle Sprinkle Canvas Effect
+    const snowCanvas = document.getElementById("calmSnowCanvas");
+    const snowCtx = snowCanvas.getContext("2d");
+    const snowToggleBtn = document.getElementById("snowToggleBtn");
+    let snowEnabled = true;
+    let flakes = [];
+
+    function resizeSnowCanvas() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+    }
+
+    function initSnowFlakes() {
+      const count = Math.min(55, Math.floor(window.innerWidth / 24));
+      flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.6 + 1.1,
+        speedY: Math.random() * 0.55 + 0.22,
+        drift: Math.random() * 0.4 - 0.2,
+        phase: Math.random() * Math.PI * 2,
+        isSparkle: Math.random() > 0.65,
+        alpha: Math.random() * 0.45 + 0.3
+      }));
+    }
+
+    function animateSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      if (snowEnabled) {
+        const isDark = htmlEl.classList.contains("dark");
+        flakes.forEach((f) => {
+          f.y += f.speedY;
+          f.phase += 0.015;
+          f.x += Math.sin(f.phase) * 0.35 + f.drift;
+
+          if (f.y > snowCanvas.height + 6) {
+            f.y = -6;
+            f.x = Math.random() * snowCanvas.width;
+          }
+          if (f.x > snowCanvas.width + 6) f.x = -6;
+          if (f.x < -6) f.x = snowCanvas.width + 6;
+
+          snowCtx.save();
+          snowCtx.globalAlpha = f.alpha * (0.75 + 0.25 * Math.sin(f.phase * 2));
+          if (f.isSparkle) {
+            snowCtx.fillStyle = isDark ? "#FFD8A8" : "#FF9E7D";
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r * 0.85, 0, Math.PI * 2);
+            snowCtx.fill();
+          } else {
+            snowCtx.fillStyle = isDark ? "#E6F4F1" : "#D8ECE6";
+            snowCtx.beginPath();
+            snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            snowCtx.fill();
+          }
+          snowCtx.restore();
+        });
+      }
+      requestAnimationFrame(animateSnow);
+    }
+
+    snowToggleBtn.addEventListener("click", () => {
+      snowEnabled = !snowEnabled;
+      snowToggleBtn.classList.toggle("opacity-45", !snowEnabled);
+      showStudioToast(snowEnabled ? "Calm snowfall & sprinkles enabled ❄️" : "Snowfall paused");
+    });
+
+    window.addEventListener("resize", () => {
+      resizeSnowCanvas();
+      initSnowFlakes();
+    });
+
+    // 10. Cute Interactive Panda Mascot ("Mino")
+    const minoPandaBtn = document.getElementById("minoPandaBtn");
+    const minoPandaSvg = document.getElementById("minoPandaSvg");
+    const pandaSpeechBubble = document.getElementById("pandaSpeechBubble");
+    const pandaSpeechText = document.getElementById("pandaSpeechText");
+
+    const pandaGreetings = [
+      "Hello friend! Welcome to Minochio Blog 🐼✨",
+      "Take a slow breath—you're doing wonderfully today 🍵",
+      "Have you released a sky lantern wish yet? ✨",
+      "Mino says: Good ideas grow like bamboo in quiet sunlight 🎋",
+      "Tap any essay card to settle into a cozy reading nook 📖",
+      "Sending you calm snowfall and warm smiles! ❄️💛"
+    ];
+    let pandaGreetingIndex = 0;
+    let pandaBubbleTimer = null;
+
+    function triggerPandaGreeting() {
+      minoPandaSvg.classList.remove("panda-hopping", "panda-waving");
+      void minoPandaSvg.offsetWidth;
+      minoPandaSvg.classList.add("panda-hopping", "panda-waving");
+
+      pandaSpeechText.textContent = pandaGreetings[pandaGreetingIndex];
+      pandaGreetingIndex = (pandaGreetingIndex + 1) % pandaGreetings.length;
+
+      pandaSpeechBubble.classList.remove("opacity-0", "translate-y-2");
+      pandaSpeechBubble.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(pandaBubbleTimer);
+      pandaBubbleTimer = setTimeout(() => {
+        pandaSpeechBubble.classList.add("opacity-0", "translate-y-2");
+        pandaSpeechBubble.classList.remove("opacity-100", "translate-y-0");
+      }, 4200);
+    }
+
+    minoPandaBtn.addEventListener("click", triggerPandaGreeting);
+
+    // 11. "Make a Wish ✨" Floating Sky Lantern Modal
+    const wishModal = document.getElementById("wishModal");
+    const wishLanternCanvas = document.getElementById("wishLanternCanvas");
+    const wishCtx = wishLanternCanvas.getContext("2d");
+    const wishForm = document.getElementById("wishForm");
+    const wishInput = document.getElementById("wishInput");
+    const wishBlessingBox = document.getElementById("wishBlessingBox");
+    const wishBlessingText = document.getElementById("wishBlessingText");
+    const wishCounterBadge = document.getElementById("wishCounterBadge");
+
+    let selectedLanternColor = "#FFD180";
+    let wishCount = 128;
+    let wishAnimFrame = null;
+    let lanterns = [];
+
+    const poeticBlessings = [
+      "“Your lantern rises gently—may calm clarity meet every step you take.”",
+      "“Released into the starlight: may small joys find you unexpectedly this week.”",
+      "“The sky holds your wish softly. Breathe deep and trust your own pace.”",
+      "“A warm glow joins the stars—may creativity and peace stay close to you.”"
+    ];
+
+    function initLanternSky() {
+      wishLanternCanvas.width = wishLanternCanvas.offsetWidth || 480;
+      wishLanternCanvas.height = wishLanternCanvas.offsetHeight || 224;
+      lanterns = Array.from({ length: 9 }, () => ({
+        x: Math.random() * wishLanternCanvas.width,
+        y: Math.random() * wishLanternCanvas.height,
+        size: Math.random() * 8 + 8,
+        speed: Math.random() * 0.35 + 0.2,
+        wobble: Math.random() * Math.PI * 2,
+        color: ["#FFD180", "#FF9E7D", "#9BE3C7"][Math.floor(Math.random() * 3)],
+        label: ""
+      }));
+    }
+
+    function drawLanternSky() {
+      wishCtx.clearRect(0, 0, wishLanternCanvas.width, wishLanternCanvas.height);
+
+      // Subtle twinkling stars
+      for (let i = 0; i < 22; i++) {
+        const sx = (i * 73) % wishLanternCanvas.width;
+        const sy = (i * 37) % (wishLanternCanvas.height * 0.65);
+        wishCtx.fillStyle = "rgba(255, 255, 255, 0.55)";
+        wishCtx.beginPath();
+        wishCtx.arc(sx, sy, (i % 2) + 0.8, 0, Math.PI * 2);
+        wishCtx.fill();
+      }
+
+      lanterns.forEach((l) => {
+        l.y -= l.speed;
+        l.wobble += 0.025;
+        l.x += Math.sin(l.wobble) * 0.3;
+
+        if (l.y < -30) {
+          l.y = wishLanternCanvas.height + 24;
+          l.x = Math.random() * wishLanternCanvas.width;
+          l.label = "";
+        }
+
+        // Glow halo
+        const grad = wishCtx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.size * 2.2);
+        grad.addColorStop(0, l.color);
+        grad.addColorStop(1, "rgba(255, 209, 128, 0)");
+        wishCtx.fillStyle = grad;
+        wishCtx.beginPath();
+        wishCtx.arc(l.x, l.y, l.size * 2.2, 0, Math.PI * 2);
+        wishCtx.fill();
+
+        // Lantern body
+        wishCtx.fillStyle = l.color;
+        wishCtx.beginPath();
+        wishCtx.roundRect(l.x - l.size * 0.55, l.y - l.size * 0.7, l.size * 1.1, l.size * 1.4, 4);
+        wishCtx.fill();
+
+        if (l.label) {
+          wishCtx.fillStyle = "rgba(255,255,255,0.92)";
+          wishCtx.font = "11px Inter, sans-serif";
+          wishCtx.textAlign = "center";
+          wishCtx.fillText(l.label, l.x, l.y - l.size - 6);
+        }
+      });
+
+      wishAnimFrame = requestAnimationFrame(drawLanternSky);
+    }
+
+    function openWishModal() {
+      wishModal.classList.remove("hidden");
+      wishModal.classList.add("flex");
+      initLanternSky();
+      cancelAnimationFrame(wishAnimFrame);
+      drawLanternSky();
+    }
+
+    function closeWishModal() {
+      wishModal.classList.add("hidden");
+      wishModal.classList.remove("flex");
+      cancelAnimationFrame(wishAnimFrame);
+    }
+
+    document.getElementById("openWishModalBtn").addEventListener("click", openWishModal);
+    document.getElementById("heroWishBtn").addEventListener("click", openWishModal);
+    document.getElementById("closeWishModalBtn").addEventListener("click", closeWishModal);
+    wishModal.addEventListener("click", (e) => {
+      if (e.target === wishModal) closeWishModal();
+    });
+
+    document.querySelectorAll(".wish-color-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedLanternColor = btn.getAttribute("data-color");
+        document.querySelectorAll(".wish-color-btn").forEach((b) => b.classList.remove("ring-2", "ring-olive"));
+        btn.classList.add("ring-2", "ring-olive");
+      });
+    });
+
+    wishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = wishInput.value.trim();
+      if (!text) return;
+
+      wishCount += 1;
+      wishCounterBadge.textContent = `${wishCount} Wishes Floating`;
+
+      lanterns.push({
+        x: wishLanternCanvas.width * 0.5,
+        y: wishLanternCanvas.height - 15,
+        size: 15,
+        speed: 0.55,
+        wobble: 0,
+        color: selectedLanternColor,
+        label: text.length > 26 ? text.slice(0, 26) + "…" : text
+      });
+
+      const randomBlessing = poeticBlessings[Math.floor(Math.random() * poeticBlessings.length)];
+      wishBlessingText.textContent = randomBlessing;
+      wishBlessingBox.classList.remove("hidden");
+      wishInput.value = "";
+    });
+
+    // 12. Keyboard Shortcuts (Escape closes modals, Ctrl+Shift+P opens Publisher Studio)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeReaderModal();
+        closeWishModal();
+        closePublisherLoginModal();
+        closePostEditorModal();
+        closeChangePassModal();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "p") {
+        e.preventDefault();
+        openPublisherLoginModal();
+      }
+    });
+
+    // ========================================================================
+    // 13. SECRET PUBLISHER PASSWORD MODE, VISUAL EDITOR & HTML EXPORTER
+    // ========================================================================
+    const publisherStudioBar = document.getElementById("publisherStudioBar");
+    const publisherLoginModal = document.getElementById("publisherLoginModal");
+    const publisherLoginForm = document.getElementById("publisherLoginForm");
+    const publisherPasswordInput = document.getElementById("publisherPasswordInput");
+    const publisherLoginError = document.getElementById("publisherLoginError");
+    const postEditorModal = document.getElementById("postEditorModal");
+    const postEditorForm = document.getElementById("postEditorForm");
+    const changePasswordModal = document.getElementById("changePasswordModal");
+    const studioToast = document.getElementById("studioToast");
+    const studioToastText = document.getElementById("studioToastText");
+
+    const pastelGradients = {
+      peach: "linear-gradient(135deg, #FFF1E0 0%, #FFD6BA 100%)",
+      mint: "linear-gradient(135deg, #E2F1EB 0%, #BFE0D2 100%)",
+      sky: "linear-gradient(135deg, #E3F1F6 0%, #C2DFEA 100%)",
+      honey: "linear-gradient(135deg, #FFF5DB 0%, #FCE1A6 100%)",
+      rose: "linear-gradient(135deg, #FDECE4 0%, #F7CBB8 100%)"
+    };
+
+    function showStudioToast(msg) {
+      studioToastText.textContent = msg;
+      studioToast.classList.remove("hidden");
+      studioToast.classList.add("flex");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        studioToast.classList.add("hidden");
+        studioToast.classList.remove("flex");
+      }, 3600);
+    }
+
+    function openPublisherLoginModal() {
+      if (isPublisherUnlocked) {
+        publisherStudioBar.classList.remove("hidden");
+        showStudioToast("Publisher Studio is already unlocked.");
+        return;
+      }
+      publisherLoginError.classList.add("hidden");
+      publisherPasswordInput.value = "";
+      publisherLoginModal.classList.remove("hidden");
+      publisherLoginModal.classList.add("flex");
+      setTimeout(() => publisherPasswordInput.focus(), 60);
+    }
+
+    function closePublisherLoginModal() {
+      publisherLoginModal.classList.add("hidden");
+      publisherLoginModal.classList.remove("flex");
+    }
+
+    function closePostEditorModal() {
+      postEditorModal.classList.add("hidden");
+      postEditorModal.classList.remove("flex");
+    }
+
+    function closeChangePassModal() {
+      changePasswordModal.classList.add("hidden");
+      changePasswordModal.classList.remove("flex");
+    }
+
+    document.getElementById("openPublisherLoginBtn").addEventListener("click", openPublisherLoginModal);
+    document.getElementById("closePublisherLoginBtn").addEventListener("click", closePublisherLoginModal);
+    publisherLoginModal.addEventListener("click", (e) => {
+      if (e.target === publisherLoginModal) closePublisherLoginModal();
+    });
+
+    document.getElementById("fillDefaultPassBtn").addEventListener("click", () => {
+      publisherPasswordInput.value = PUBLISHER_PASSWORD;
+      publisherLoginError.classList.add("hidden");
+    });
+
+    publisherLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (publisherPasswordInput.value === PUBLISHER_PASSWORD) {
+        isPublisherUnlocked = true;
+        closePublisherLoginModal();
+        publisherStudioBar.classList.remove("hidden");
+        renderArticles();
+        showStudioToast("Welcome back, Minochio! Publisher Studio unlocked.");
+      } else {
+        publisherLoginError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("studioLockBtn").addEventListener("click", () => {
+      isPublisherUnlocked = false;
+      pendingDeleteId = null;
+      publisherStudioBar.classList.add("hidden");
+      renderArticles();
+      showStudioToast("Publisher Studio locked. Public visitor view active.");
+    });
+
+    document.getElementById("studioChangePassBtn").addEventListener("click", () => {
+      document.getElementById("newStudioPasswordInput").value = PUBLISHER_PASSWORD;
+      changePasswordModal.classList.remove("hidden");
+      changePasswordModal.classList.add("flex");
+    });
+    document.getElementById("closeChangePassBtn").addEventListener("click", closeChangePassModal);
+    changePasswordModal.addEventListener("click", (e) => {
+      if (e.target === changePasswordModal) closeChangePassModal();
+    });
+    document.getElementById("changePasswordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nextPass = document.getElementById("newStudioPasswordInput").value.trim();
+      if (nextPass.length >= 4) {
+        PUBLISHER_PASSWORD = nextPass;
+        closeChangePassModal();
+        showStudioToast("Studio password updated! Download index.html to save it.");
+      }
+    });
+
+    document.getElementById("studioNewPostBtn").addEventListener("click", () => {
+      document.getElementById("editPostId").value = "";
+      document.getElementById("postEditorTitle").innerHTML = 'Write a New <span class="italic font-normal text-olive">Essay</span>';
+      postEditorForm.reset();
+      document.getElementById("postReadTimeInput").value = "5 min read";
+      postEditorModal.classList.remove("hidden");
+      postEditorModal.classList.add("flex");
+    });
+
+    function openPostEditorForEdit(id) {
+      const art = articles.find((a) => a.id === id);
+      if (!art) return;
+      document.getElementById("editPostId").value = String(art.id);
+      document.getElementById("postEditorTitle").innerHTML = 'Edit <span class="italic font-normal text-olive">Essay</span>';
+      document.getElementById("postTitleInput").value = art.title;
+      document.getElementById("postCategoryInput").value = art.category;
+      document.getElementById("postReadTimeInput").value = art.readTime;
+      document.getElementById("postImageUrlInput").value = art.imageUrl || "";
+      document.getElementById("postTagsInput").value = (art.tags || []).join(", ");
+      document.getElementById("postExcerptInput").value = art.excerpt;
+      document.getElementById("postBodyInput").value = art.content.join("\n\n");
+      document.getElementById("postFeaturedInput").checked = Boolean(art.featured);
+
+      postEditorModal.classList.remove("hidden");
+      postEditorModal.classList.add("flex");
+    }
+
+    document.getElementById("closePostEditorBtn").addEventListener("click", closePostEditorModal);
+    document.getElementById("cancelPostEditorBtn").addEventListener("click", closePostEditorModal);
+    postEditorModal.addEventListener("click", (e) => {
+      if (e.target === postEditorModal) closePostEditorModal();
+    });
+
+    postEditorForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editIdVal = document.getElementById("editPostId").value;
+      const title = document.getElementById("postTitleInput").value.trim();
+      const category = document.getElementById("postCategoryInput").value;
+      const readTime = document.getElementById("postReadTimeInput").value.trim() || "5 min read";
+      const themeKey = document.getElementById("postThemeInput").value;
+      const imageUrl = document.getElementById("postImageUrlInput").value.trim();
+      const tagsRaw = document.getElementById("postTagsInput").value;
+      const excerpt = document.getElementById("postExcerptInput").value.trim();
+      const bodyRaw = document.getElementById("postBodyInput").value.trim();
+      const featured = document.getElementById("postFeaturedInput").checked;
+
+      const tags = tagsRaw
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const content = bodyRaw
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+
+      const fallbackGradient = pastelGradients[themeKey] || pastelGradients.peach;
+
+      if (editIdVal) {
+        const idx = articles.findIndex((a) => a.id === Number(editIdVal));
+        if (idx !== -1) {
+          articles[idx] = {
+            ...articles[idx],
+            title,
+            category,
+            readTime,
+            imageUrl,
+            tags,
+            excerpt,
+            content,
+            featured,
+            fallbackGradient
+          };
+        }
+        showStudioToast("Essay updated! Click Download Updated Website to export.");
+      } else {
+        const nextId = articles.reduce((max, a) => Math.max(max, a.id), 0) + 1;
+        const todayStr = new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "2-digit",
+          year: "numeric"
+        });
+        const aspects = ["h-52", "h-56", "h-60", "h-48"];
+        const newPost = {
+          id: nextId,
+          title,
+          category,
+          readTime,
+          date: todayStr,
+          likes: 1,
+          featured,
+          tags,
+          aspectClass: aspects[nextId % aspects.length],
+          imageUrl,
+          fallbackGradient,
+          excerpt,
+          content
+        };
+        articles.unshift(newPost);
+        showStudioToast("New essay published! Click Download Updated Website to export.");
+      }
+
+      closePostEditorModal();
+      renderArticles();
+      renderPopularReads();
+    });
+
+    // Serialize Current Live DOM + Updated ARTICLES Array into Standalone Locked index.html
+    document.getElementById("studioExportHtmlBtn").addEventListener("click", () => {
+      try {
+        const clonedDoc = document.documentElement.cloneNode(true);
+
+        const clonedStudioBar = clonedDoc.querySelector("#publisherStudioBar");
+        if (clonedStudioBar) clonedStudioBar.classList.add("hidden");
+
+        clonedDoc.querySelectorAll(".publisher-card-controls").forEach((el) => el.remove());
+
+        ["#publisherLoginModal", "#changePasswordModal", "#postEditorModal", "#readerModal", "#wishModal", "#studioToast"].forEach((sel) => {
+          const modal = clonedDoc.querySelector(sel);
+          if (modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+          }
+        });
+
+        const clonedBody = clonedDoc.querySelector("body");
+        if (clonedBody) clonedBody.style.overflow = "";
+        clonedDoc.classList.remove("dark");
+
+        const scripts = clonedDoc.querySelectorAll("script");
+        scripts.forEach((scriptEl) => {
+          if (scriptEl.textContent.includes("ARTICLES_DATA_START")) {
+            let code = scriptEl.textContent;
+            code = code.replace(
+              /\/\/ PUBLISHER_CONFIG_START[\s\S]*?\/\/ PUBLISHER_CONFIG_END/,
+              `// PUBLISHER_CONFIG_START\n    let PUBLISHER_PASSWORD = ${JSON.stringify(PUBLISHER_PASSWORD)};\n    // PUBLISHER_CONFIG_END`
+            );
+            code = code.replace(
+              /\/\/ ARTICLES_DATA_START[\s\S]*?\/\/ ARTICLES_DATA_END/,
+              `// ARTICLES_DATA_START\n    let articles = ${JSON.stringify(articles, null, 6)};\n    // ARTICLES_DATA_END`
+            );
+            scriptEl.textContent = code;
+          }
+        });
+
+        const fullHtml = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const downloadLink = document.createElement("a");
+        downloadLink.href = url;
+        downloadLink.download = "index.html";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        showStudioToast("Downloaded updated index.html! Ready to upload.");
+      } catch (err) {
+        showStudioToast("Export error: " + err.message);
+      }
+    });
+
+    // Initial Render & Ambient Animations
+    syncThemeIcons();
+    renderTopicPills();
+    renderArticles();
+    renderPopularReads();
+    resizeSnowCanvas();
+    initSnowFlakes();
+    animateSnow();
+    setTimeout(triggerPandaGreeting, 1400);
+  </script>
+</body>
+</html>
